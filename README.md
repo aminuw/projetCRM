@@ -4,6 +4,14 @@ Un projet personnel de développement full-stack : centraliser les fiches client
 
 L'application a d'abord été réalisée en PHP/MySQL (version conservée dans `old_php_version/`), puis portée vers Next.js, TypeScript et Supabase.
 
+## Aperçu et démonstration
+
+![Capture réelle du CRM, trois clients fictifs](docs/CRM_Capture_Clients.png)
+
+[▶ Voir la démonstration (50 secondes)](docs/CRM_Demo.gif)
+
+*Montage de captures issues d'un test réel de l'application locale, avec données fictives et une API PostgREST simulée en mémoire. Aucun accès à une base de production ; la persistance PostgreSQL réelle n'est pas validée par ce test.*
+
 ## Fonctionnalités
 
 - Consulter les clients, leurs coordonnées et leur niveau de risque.
@@ -53,7 +61,7 @@ L'implémentation actuelle distingue les deux issues :
 2. En cas d'échec, elle renvoie le message d'erreur ; le composant React le présente et reste sur le formulaire.
 3. En cas de succès seulement, `revalidatePath('/')` invalide la vue de liste et `redirect('/')` revient à la liste actualisée.
 
-Ce parcours est conçu pour que l'utilisateur puisse corriger ou réessayer sans perdre les champs saisis. Voir le [code du formulaire et des actions serveur](https://github.com/aminuw/projetCRM/commit/c9c284a3992571585722ab14cf65abb93f9e7ff8).
+Lors du test documenté ci-dessus, le service de test a renvoyé un HTTP 503 à la première tentative : le formulaire a affiché l'erreur et conservé les champs saisis. Une seconde tentative a renvoyé HTTP 201 ; la liste et le tableau analytique sont passés de deux à trois fiches, et la nouvelle fiche n'est apparue qu'une seule fois. Cette vérification couvre le parcours applicatif local, pas une base PostgreSQL réelle. Voir le [code du formulaire et des actions serveur](https://github.com/aminuw/projetCRM/commit/c9c284a3992571585722ab14cf65abb93f9e7ff8).
 
 ## Installation locale
 
